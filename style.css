@@ -114,7 +114,7 @@ h1{font-family:'Young Serif',serif;font-weight:400;color:var(--vert);font-size:c
 .carte-corps h2{font-family:'Young Serif',serif;font-weight:400;font-size:1.55rem;line-height:1.15;margin-bottom:.8rem;color:var(--vert)}
 .carte-corps p{margin:.5rem 0;line-height:1.55}
 .carte-corps img{width:100%;border-radius:18px;margin:.6rem 0}
-.carte-corps blockquote{font-family:'Literata',Georgia,serif;font-size:1.2rem;line-height:1.55;
+.carte-corps blockquote{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.6rem;line-height:1.25;
   background:var(--citron);border-radius:18px;padding:1rem 1.2rem;margin:.6rem 0}
 .carte-corps a{color:var(--orange);font-weight:700}
 .carte-corps .video{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin:.8rem 0;background:#000}
@@ -160,7 +160,7 @@ h1{font-family:'Young Serif',serif;font-weight:400;color:var(--vert);font-size:c
 .collage-citation:empty{display:none}
 .collage-citation{margin-top:1.2rem;background:#F4F0E6;color:#111;padding:1.1rem 1.2rem 1rem;transform:rotate(-1deg);
   box-shadow:5px 5px 0 #111}
-.collage-citation blockquote{font-family:'Literata',Georgia,serif;font-size:1.12rem;line-height:1.55}
+.collage-citation blockquote{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.3rem;line-height:1.25}
 .collage-source{margin-top:.7rem;font-family:'Archivo',sans-serif;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
 .collage-source em{font-style:italic}
 .collage-source a{color:#D3211B}
