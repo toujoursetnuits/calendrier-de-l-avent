@@ -123,52 +123,6 @@ function dessinPion(id){
 }
 
 /* =========================================================
-   3. LE TEST DE PERSONNALITÉ (chaque réponse = un perso)
-   ========================================================= */
-const QUIZ = [
-  { q:"Votre dimanche de décembre idéal ?", r:[
-    ["Chocolat chaud et série sous un plaid", "bonhomme"],
-    ["Préparer des petits cadeaux pour tout le monde", "nicolas"],
-    ["Un grand repas avec toute la famille", "sapin"],
-    ["Partir en week-end loin de chez soi", "rois"],
-    ["Une bataille de boules de neige", "luge"],
-    ["Une journée entière sur les pistes", "skis"],
-    ["Regarder la neige tomber par la fenêtre", "flocon"] ]},
-  { q:"Le cadeau qui vous ferait le plus plaisir ?", r:[
-    ["Des chaussettes toutes douces", "bonhomme"],
-    ["Aucun : vous préférez offrir", "nicolas"],
-    ["Une soirée avec tous vos proches", "sapin"],
-    ["Un billet de train pour ailleurs", "rois"],
-    ["Un jeu de société pour rire ensemble", "luge"],
-    ["Un forfait de ski", "skis"],
-    ["Un carnet pour noter vos rêves", "flocon"] ]},
-  { q:"Dans votre groupe d'amis, vous êtes…", r:[
-    ["Le ou la confident·e", "bonhomme"],
-    ["Celui ou celle qui n'oublie aucun anniversaire", "nicolas"],
-    ["Le pilier, toujours là", "sapin"],
-    ["Toujours en retard, mais adoré·e", "rois"],
-    ["L'ambianceur·se", "luge"],
-    ["Celui ou celle qui propose les plans sportifs", "skis"],
-    ["L'original·e mystérieux·se", "flocon"] ]},
-  { q:"Votre paysage d'hiver préféré ?", r:[
-    ["Un salon avec un feu de cheminée", "bonhomme"],
-    ["Une vieille ville illuminée", "nicolas"],
-    ["Une forêt de sapins sous la neige", "sapin"],
-    ["Un désert sous un ciel étoilé", "rois"],
-    ["Une colline parfaite pour glisser", "luge"],
-    ["Un sommet au lever du soleil", "skis"],
-    ["Un ciel blanc juste avant la neige", "flocon"] ]},
-  { q:"Votre devise ?", r:[
-    ["« La douceur avant tout »", "bonhomme"],
-    ["« Donner, c'est recevoir »", "nicolas"],
-    ["« Ensemble, c'est mieux »", "sapin"],
-    ["« Suis ton étoile »", "rois"],
-    ["« Ça glisse ! »", "luge"],
-    ["« Toujours plus haut »", "skis"],
-    ["« Personne ne me ressemble »", "flocon"] ]},
-];
-
-/* =========================================================
    4. LA PLANCHE : disposition et ordre des maisons
    ========================================================= */
 // Chaque ligne = un emplacement : [ligne, colonne, hauteur, largeur, forme]
@@ -324,11 +278,6 @@ function construirePlateau(){
   plateau.style.setProperty("--rows", plan.lignes);
   plan.maisons.forEach(([ligne,col,h,l,forme], i) => creerCase(ORDRE[i], ligne, col, h, l, forme));
   creerCase(25, ...plan.sapin, "sapin");
-}
-
-function construireLegende(){
-  document.getElementById("legende").innerHTML = Object.values(CATEGORIES)
-    .map(c=>`<span style="background:${c.couleur};color:${c.encre}">${c.nom}</span>`).join("");
 }
 
 /* ---------- Le sapin (case 25) ---------- */
@@ -509,31 +458,12 @@ function montrerDuel(j,i){
 function ecranPions(){
   let h=`<div class="carte"><div class="carte-tete" style="background:var(--prune)"><span>Choisissez votre perso</span></div><div class="carte-corps"><div class="pions">`;
   for(const [id,p] of Object.entries(PIONS)) h+=`<button onclick="choisirPion('${id}')">${dessinPion(id)}<small>${p.nom}</small></button>`;
-  afficher(h+`</div><button class="btn" onclick="demarrerQuiz()">🔮 J'hésite, faire le test !</button></div></div>`);
+  afficher(h+`</div></div></div>`);
 }
 function choisirPion(id){ etat.pion=id; sauver(); fermer(); majPlateau(); }
 
-/* ---------- Quiz ---------- */
-let qi=0, scores={};
-function demarrerQuiz(){ qi=0; scores={}; question(); }
-function question(){
-  const q=QUIZ[qi], reponses=[...q.r].sort(()=>Math.random()-.5);
-  let h=`<div class="carte"><div class="carte-tete" style="background:var(--canard)"><span>Quel perso êtes-vous ?</span><span>${qi+1}/${QUIZ.length}</span></div><div class="carte-corps"><h2>${q.q}</h2>`;
-  reponses.forEach(([txt,id])=>h+=`<button class="choix" onclick="repondre('${id}')">${txt}</button>`);
-  afficher(h+"</div></div>");
-}
-function repondre(id){ scores[id]=(scores[id]||0)+1; qi++; qi<QUIZ.length ? question() : resultat(); }
-function resultat(){
-  const id=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0], p=PIONS[id];
-  afficher(`<div class="carte"><div class="carte-tete" style="background:var(--rose)"><span>Votre perso est…</span></div>
-    <div class="carte-corps" style="text-align:center"><div class="perso-grand">${dessinPion(id)}</div><h2>${p.nom}</h2><p>${p.description}</p>
-    <button class="btn" style="margin-top:1rem" onclick="choisirPion('${id}')">Jouer avec ce perso</button>
-    <button class="choix" style="text-align:center;margin-top:1rem" onclick="ecranPions()">Choisir un autre perso</button></div></div>`);
-}
-
 /* ---------- Démarrage ---------- */
 construirePlateau();
-construireLegende();
 majPlateau();
 ECRAN_ETROIT.addEventListener("change", ()=>{ construirePlateau(); majPlateau(); });
 window.addEventListener("resize", placerPion);
